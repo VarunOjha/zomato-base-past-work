@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://b.zmtcdn.com/data/o2_assets/0defb9e0a349bcabc3efdc0d3e44f1571770373978.png" alt="Zomato" height="110" />
+<img src="assets/zomato-logo.svg" alt="Zomato" width="360" />
 
 # Zomato Base
 
@@ -23,7 +23,7 @@
 
 </div>
 
-![Product ecosystem: the outlet POS app and the HQ web portal send requests through AWS API Gateway to six Django REST services, backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem-flow.svg)
+![Product ecosystem: the outlet POS app and the HQ web portal send requests through AWS API Gateway to six Django REST services, backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem.svg)
 
 > This is a retrospective of work done at Zomato. The source code is proprietary and is not in this repository; the diagrams were redrawn from memory in 2026.
 
@@ -56,10 +56,13 @@ Zomato Base replaced that with three pieces sharing one cloud backend:
 
 ![Backend architecture: Android POS app and web portal call API Gateway, which forwards to Django auth middleware and nine service modules storing data in MySQL and S3](diagrams/02-backend-structure.svg)
 
-| Multi-tenant database | CI/CD pipeline |
-|:---:|:---:|
-| [![Multi-tenant database: a tenant router maps each API key to a per-chain table namespace, with a small shared schema](diagrams/03-multi-tenant-database.svg)](diagrams/03-multi-tenant-database.svg) | [![CI/CD pipeline: pull request, Jenkins tests and builds, staging, manual QA gate, production, and APK distribution](diagrams/04-devops-ci-cd.svg)](diagrams/04-devops-ci-cd.svg) |
-| Each chain gets its own table namespace, resolved from its API key. No cross-tenant foreign keys. | GitHub pull request → Jenkins tests and builds → staging → manual QA gate → production, plus Android APK builds. |
+**Multi-tenant database:** each chain gets its own table namespace, resolved from its API key. No cross-tenant foreign keys.
+
+![Multi-tenant database: a tenant router maps each API key to a per-chain table namespace, with a small shared schema](diagrams/03-multi-tenant-database.svg)
+
+**CI/CD pipeline:** GitHub pull request → Jenkins tests and builds → staging → manual QA gate → production, plus Android APK builds.
+
+![CI/CD pipeline: pull request, Jenkins tests and builds, staging, manual QA gate, production, and APK distribution](diagrams/04-devops-ci-cd.svg)
 
 All four diagrams are animated SVGs. Editable Excalidraw versions sit next to them in [`diagrams/`](diagrams/), along with Mermaid versions.
 
