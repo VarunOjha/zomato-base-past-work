@@ -23,7 +23,7 @@
 
 </div>
 
-![Zomato Base product ecosystem: outlet POS app and HQ web portal send requests through AWS API Gateway to six Django REST services backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem-flow.svg)
+![Product ecosystem: the outlet POS app and the HQ web portal send requests through AWS API Gateway to six Django REST services, backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem-flow.svg)
 
 > This is a retrospective of work done at Zomato. The source code is proprietary and is not in this repository; the diagrams were redrawn from memory in 2026.
 
@@ -54,14 +54,14 @@ Zomato Base replaced that with three pieces sharing one cloud backend:
 
 **Backend:** clients come through API Gateway into Django service modules, backed by MySQL and S3.
 
-![Backend Architecture](diagrams/02-backend-structure.png)
+![Backend architecture: Android POS app and web portal call API Gateway, which forwards to Django auth middleware and nine service modules storing data in MySQL and S3](diagrams/02-backend-structure.svg)
 
 | Multi-tenant database | CI/CD pipeline |
 |:---:|:---:|
-| [![Multi-Tenant Database](diagrams/03-multi-tenant-database.png)](diagrams/03-multi-tenant-database.png) | [![DevOps & CI/CD Pipeline](diagrams/04-devops-ci-cd.png)](diagrams/04-devops-ci-cd.png) |
+| [![Multi-tenant database: a tenant router maps each API key to a per-chain table namespace, with a small shared schema](diagrams/03-multi-tenant-database.svg)](diagrams/03-multi-tenant-database.svg) | [![CI/CD pipeline: pull request, Jenkins tests and builds, staging, manual QA gate, production, and APK distribution](diagrams/04-devops-ci-cd.svg)](diagrams/04-devops-ci-cd.svg) |
 | Each chain gets its own table namespace, resolved from its API key. No cross-tenant foreign keys. | GitHub pull request → Jenkins tests and builds → staging → manual QA gate → production, plus Android APK builds. |
 
-Diagram sources (Excalidraw, Mermaid, and the animated SVG at the top) are in [`diagrams/`](diagrams/).
+All four diagrams are animated SVGs. Editable Excalidraw versions sit next to them in [`diagrams/`](diagrams/), along with Mermaid versions.
 
 ## Data science
 
