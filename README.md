@@ -8,20 +8,21 @@
 
 *My first role out of university: backend owner on a 0→1 product that reached 100+ outlets in about ten months.*
 
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white&style=flat-square)
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white&style=flat-square)
+![Django](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white&style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=flat-square)
-![Django REST](https://img.shields.io/badge/Django_REST-092E20?logo=django&logoColor=white&style=flat-square)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white&style=flat-square)
+![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?logo=vue.js&logoColor=white&style=flat-square)
+![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white&style=flat-square)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonwebservices&logoColor=white&style=flat-square)
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=white&style=flat-square)
-![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white&style=flat-square)
-![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?logo=vue.js&logoColor=white&style=flat-square)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white&style=flat-square)
 
 </div>
 
 ![100+ outlets live; 10 months to scale; 35 outlets in 10 cities; sole owner of the backend](assets/stats.svg)
 
-![Product ecosystem: the outlet POS app and the HQ web portal send requests through AWS API Gateway to six Django REST services, backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem.svg)
+![Product ecosystem: the outlet POS app and the HQ web portal send requests through AWS API Gateway to the Laravel POS backend and the Django analytics service, backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem.svg)
 
 > This is a retrospective of work done at Zomato. The source code is proprietary and is not in this repository; the diagrams were redrawn from memory in 2026.
 
@@ -32,27 +33,33 @@ In 2015 most restaurant POS software in India was on-premise and offline. Chain 
 Zomato Base replaced that with three pieces sharing one cloud backend:
 
 - **Outlet:** an Android POS app on Samsung tablets and Posiflex terminals, with kitchen-ticket printers and Pine Labs card terminals. It kept working offline.
-- **Chain HQ:** a Vue.js + Laravel web portal for analytics, menus, bulk purchasing and outlet monitoring.
-- **Backend:** Python + Django REST Framework on AWS (EC2, S3, API Gateway) over multi-tenant MySQL.
+- **Chain HQ:** a Vue.js web portal for analytics, menus, bulk purchasing and outlet monitoring.
+- **Backend:** two applications on AWS (EC2, S3, API Gateway) over multi-tenant MySQL. The POS service ran on **Laravel (PHP)**; the analytics dashboard ran on **Django (Python)**.
+
+## Two stacks
+
+The product ran on two backends, and I worked in both: Laravel and PHP for the POS service itself, Django and Python for the analytics dashboard.
+
+![Stacks I worked across. POS service backend on Laravel and PHP: REST APIs for the Android POS app, orders, menus, inventory, CRM, payments, billing and tax, multi-tenant MySQL schema. Analytics dashboard on Django and Python: reports and dashboards for chain HQ, Apriori basket analysis, regression demand forecasting. Around them: Android, Vue.js, MySQL, AWS, Jenkins, GitHub](assets/stacks.svg)
 
 ## What I built
 
 | Area | What I did | Role |
 |---|---|---|
 | **Database architecture** | Multi-tenant schema with a separate table namespace per restaurant chain: orders, menus, inventory, customers, payments, audit logs. | Sole owner |
-| **Backend stack** | Bootstrapped the Django project: structure, per-environment settings, middleware, auth, logging, error handling. | Sole owner |
+| **POS backend stack** | Bootstrapped the Laravel project: structure, per-environment settings, middleware, auth, logging, error handling. | Sole owner |
 | **Payments, billing & tax** | Pine Labs integration, VAT + service tax with item-level rules, invoices, email/SMS receipts, reconciliation. | Sole owner |
-| **Data science** | Apriori basket analysis and regression demand forecasting (below). | Sole owner |
-| **REST APIs** | Every API used by the Android app and the web portal, with contracts agreed with the Android and product teams. | Primary owner |
+| **Data science** | Apriori basket analysis and regression demand forecasting in Python (below). | Sole owner |
+| **REST APIs** | Every Laravel API used by the Android app and the web portal, with contracts agreed with the Android and product teams. | Primary owner |
 | **Inventory** | Stock tracking, wastage logging, reorder alerts, and recipe-based auto-deduction on each sale. | Primary owner |
-| **Analytics & reporting** | Outlet dashboards, sales trends, inventory and customer reports, chain-level rollups. | Primary owner |
+| **Analytics & reporting** | The Django dashboard: outlet views, sales trends, inventory and customer reports, chain-level rollups. | Primary owner |
 | **CRM, DevOps & AWS** | Customer profile and loyalty services; EC2, S3, API Gateway setup and the Jenkins pipeline. | Contributor |
 
 ## Architecture
 
-**Backend:** clients come through API Gateway into Django service modules, backed by MySQL and S3.
+**Backend:** clients come through API Gateway into two applications, the Laravel POS service and the Django analytics app, backed by MySQL and S3.
 
-![Backend architecture: Android POS app and web portal call API Gateway, which forwards to Django auth middleware and nine service modules storing data in MySQL and S3](diagrams/02-backend-structure.svg)
+![Backend architecture: Android POS app and web portal call API Gateway, which routes to the Laravel POS service (auth middleware and six modules) and the Django analytics app (reports, forecast, Apriori), over MySQL and S3](diagrams/02-backend-structure.svg)
 
 **Multi-tenant database:** each chain gets its own table namespace, resolved from its API key. No cross-tenant foreign keys.
 
@@ -62,7 +69,7 @@ Zomato Base replaced that with three pieces sharing one cloud backend:
 
 ![CI/CD pipeline: pull request, Jenkins tests and builds, staging, manual QA gate, production, and APK distribution](diagrams/04-devops-ci-cd.svg)
 
-All four diagrams are animated SVGs. Editable Excalidraw versions sit next to them in [`diagrams/`](diagrams/), along with Mermaid versions.
+The diagrams are animated SVGs. Editable Excalidraw versions of the four architecture diagrams are in [`diagrams/`](diagrams/).
 
 ## Data science
 
@@ -86,7 +93,7 @@ All four diagrams are animated SVGs. Editable Excalidraw versions sit next to th
 | When | What |
 |---|---|
 | Apr 2015 | Zomato acquires MapleGraph / MaplePOS as the seed for the product; team formed. |
-| May–Aug 2015 | Core build: schema, Django stack, REST APIs, Pine Labs integration, web portal v1. |
+| May–Aug 2015 | Core build: schema, Laravel POS backend, REST APIs, Pine Labs integration, web portal v1. |
 | Sep–Oct 2015 | QA and pilot at Chai Thela. |
 | Nov 2015 – Feb 2016 | Staged rollout: Moti Mahal live, 100+ outlets reached. |
 | 4 Apr 2016 | Public launch with The Beer Cafe: 35 outlets in 10 cities. |
