@@ -23,7 +23,7 @@
 
 </div>
 
-![Product Ecosystem Flow](diagrams/01-product-ecosystem-flow.png)
+![Zomato Base product ecosystem: outlet POS app and HQ web portal send requests through AWS API Gateway to six Django REST services backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem-flow.svg)
 
 > This is a retrospective of work done at Zomato. The source code is proprietary and is not in this repository; the diagrams were redrawn from memory in 2026.
 
@@ -61,7 +61,7 @@ Zomato Base replaced that with three pieces sharing one cloud backend:
 | [![Multi-Tenant Database](diagrams/03-multi-tenant-database.png)](diagrams/03-multi-tenant-database.png) | [![DevOps & CI/CD Pipeline](diagrams/04-devops-ci-cd.png)](diagrams/04-devops-ci-cd.png) |
 | Each chain gets its own table namespace, resolved from its API key. No cross-tenant foreign keys. | GitHub pull request → Jenkins tests and builds → staging → manual QA gate → production, plus Android APK builds. |
 
-Editable sources for all four diagrams (Excalidraw and Mermaid) are in [`diagrams/`](diagrams/).
+Diagram sources (Excalidraw, Mermaid, and the animated SVG at the top) are in [`diagrams/`](diagrams/).
 
 ## Data science
 
