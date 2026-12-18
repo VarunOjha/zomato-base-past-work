@@ -95,11 +95,13 @@ Month boundaries are approximate, reconstructed from press records and memory.
 
 ## Press
 
+![Headlines from Reuters, YourStory, Economic Times, Firstpost and MediaNama covering the MaplePOS acquisition and the Zomato Base launch, 2015 to 2016](assets/press.gif)
+
 > *"Zomato Base aims to drive deeper engagement, greater business intelligence, and enable restaurants to offer more personalised experiences to their customers."*
 > — Pankaj Chaddah, Co-Founder, Zomato (Firstpost, April 2016)
 
 - [Zomato launches Zomato Base, cloud-based POS for restaurants](https://www.firstpost.com/business/zomato-launches-zomato-base-cloud-based-pos-for-restaurants-2710702.html) · Firstpost, Apr 2016
 - [Zomato launches Android-based point of sale solution](https://www.medianama.com/2016/04/223-zomato-base-launch/) · MediaNama, Apr 2016
 - [Zomato to launch marketplace for food solutions](https://retail.economictimes.indiatimes.com/news/food-entertainment/food-services/zomato-to-launch-marketplace-for-food-solutions/49054232) · Economic Times, Sep 2015
-- [Zomato acquires MapleGraph, launches Zomato Base](https://yourstory.com/2015/04/zomato-acquires-maplegraph-launches-zomato-base) · YourStory, Apr 2015
+- [Zomato acquires 4 year old Delhi based startup MapleGraph, launches Zomato Base](https://yourstory.com/2015/04/zomato-acquires-maplegraph-launches-zomato-base) · YourStory, Apr 2015
 - [Indian dining app Zomato moves beyond reviews with Maple deal](https://www.yahoo.com/news/indian-dining-app-zomato-moves-110621559.html) · Reuters, Apr 2015
