@@ -17,11 +17,9 @@
 ![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?logo=vue.js&logoColor=white&style=flat-square)
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white&style=flat-square)
 
-| 100+ | ~10 months | 35 outlets · 10 cities | Sole owner |
-|:---:|:---:|:---:|:---:|
-| restaurant outlets live | kick-off to public launch | The Beer Cafe launch, April 2016 | database, backend stack, payments, data science |
-
 </div>
+
+![100+ restaurant outlets running on it; about 10 months from the first line of code to that scale; 35 outlets across 10 cities went live with The Beer Cafe in April 2016; sole owner of the database, backend, payments and data science](assets/stats.svg)
 
 ![Product ecosystem: the outlet POS app and the HQ web portal send requests through AWS API Gateway to six Django REST services, backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem.svg)
 
