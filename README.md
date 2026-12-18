@@ -19,7 +19,7 @@
 
 </div>
 
-![100+ restaurant outlets running on it; about 10 months from the first line of code to that scale; 35 outlets across 10 cities went live with The Beer Cafe in April 2016; sole owner of the database, backend, payments and data science](assets/stats.svg)
+![100+ outlets live; 10 months to scale; 35 outlets in 10 cities; sole owner of the backend](assets/stats.svg)
 
 ![Product ecosystem: the outlet POS app and the HQ web portal send requests through AWS API Gateway to six Django REST services, backed by MySQL, S3, the Zomato delivery platform and an email/SMS gateway](diagrams/01-product-ecosystem.svg)
 
